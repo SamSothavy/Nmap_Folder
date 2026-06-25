@@ -1,0 +1,18 @@
+services:
+  vulnerable-ubuntu:
+    build: .
+    container_name: vuln-ubuntu-target
+    hostname: vuln-ubuntu
+    ports:
+      - "21:21"
+      - "22:22"
+      - "80:80"
+      - "4445:445"
+      - "3306:3306"
+      - "2222:2222"
+    networks:
+      - labnet
+
+networks:
+  labnet:
+    driver: bridge
